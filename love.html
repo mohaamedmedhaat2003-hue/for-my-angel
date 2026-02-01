@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter 💌</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL DESIGN ===== */
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top, #1a0023, #0b0012, #000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+/* glowing romantic fog */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,0,150,0.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,100,200,0.12), transparent 45%);
+    z-index:0;
+}
+
+/* floating light particles */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:rgba(255,182,193,0.8);
+    border-radius:50%;
+    animation: float linear infinite;
+    box-shadow:0 0 15px rgba(255,182,193,0.8);
+    z-index:1;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh) scale(0.5); opacity:0;}
+    to{transform:translateY(-10vh) scale(1.2); opacity:1;}
+}
+
+/* ===== SCENE ===== */
+.scene{
+    position:relative;
+    width:650px;
+    height:520px;
+    z-index:10;
+}
+
+/* ===== ENVELOPE (UNCHANGED DESIGN) ===== */
+.envelope{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:350px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:100%;
+    background:#ff6b81;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition:1s;
+    z-index:3;
+}
+
+.paper{
+    position:absolute;
+    width:90%;
+    height:320px;
+    background:#fffdf7;
+    border-radius:12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px 20px;
+    opacity:0;
+    transition:1s;
+}
+
+.message{
+    font-size:21px;
+    color:#3a2a2a;
+    line-height:1.7;
+    font-family:'Playfair Display', serif;
+}
+
+/* OPEN button */
+.open-btn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:130px;
+    height:130px;
+    background: radial-gradient(circle, #ff4d6d, #c9184a);
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 40px rgba(255,77,109,0.9);
+    z-index:5;
+    transition:0.4s;
+    letter-spacing:2px;
+}
+
+.open-btn:hover{
+    transform:translate(-50%,-50%) scale(1.15);
+    box-shadow:0 0 60px rgba(255,77,109,1);
+}
+
+/* animations */
+.scene.open .flap{
+    transform:rotateX(180deg);
+}
+
+.scene.open .paper{
+    opacity:1;
+}
+
+/* falling love emojis */
+.falling-heart{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    opacity:0.9;
+    pointer-events:none;
+    z-index:2;
+}
+
+@keyframes fall{
+    from{transform:translateY(-50px);}
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- romantic particles -->
+<script>
+for(let i=0;i<40;i++){
+    const p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(8+Math.random()*12)+"s";
+    p.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<div class="scene" id="scene">
+
+    <div class="envelope">
+        <div class="flap"></div>
+
+        <div class="paper">
+            <div class="message">
+                💗 Marioma 💗<br><br>
+                I'm so happy for the coincidence that brought us together 🌸💖<br>
+                I will never let you go away from me, my queen 👑💕<br>
+                Remember 🫵 you are the most beautiful girl I have ever known 💘💞<br>
+                I'll never forget you, my كوتي كوتي 💓💗💖
+            </div>
+        </div>
+
+        <div class="open-btn" id="openBtn">OPEN</div>
+    </div>
+</div>
+
+<script>
+// OPEN button logic
+const openBtn = document.getElementById("openBtn");
+const scene = document.getElementById("scene");
+
+openBtn.onclick = function(){
+    scene.classList.add("open");
+    openBtn.style.display="none";
+};
+
+// falling love emojis
+const emojis = ["❤️","💖","💘","💕","💞","💗","💓"];
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("falling-heart");
+    heart.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random()*25) + "px";
+    heart.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 8000);
+}
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
